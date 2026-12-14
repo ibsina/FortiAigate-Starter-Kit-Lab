@@ -22,6 +22,18 @@ the setup survives a restart.
 
 ---
 
+## What's in this repo
+
+| Document | Covers |
+|---|---|
+| **README.md** (this file) | Docker Engine + Compose + NVIDIA driver + Container Toolkit on a fresh Ubuntu 22.04 host, with GPU passthrough into containers |
+| **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | Deploying **FortiAIGate 8.0.2-build0055** on that host with Fortinet's `deploy-docker-compose.sh` CLI — wizard answers, `APPLY`, verification, licence import, day-2 ops and troubleshooting |
+| [`scripts/install-docker-nvidia-gpu.sh`](scripts/install-docker-nvidia-gpu.sh) | One-shot installer for everything in this file |
+
+Do this file first, then [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md).
+
+---
+
 ## 1. Prerequisites
 
 ```bash
@@ -277,3 +289,13 @@ same host. Two practical notes:
   `sudo nvidia-smi -pm 1` (or rely on `nvidia-persistenced`, enabled above).
 - **Compose stacks**: keep the `deploy.resources.reservations.devices` block
   above on the GPU service; non-GPU sidecars (proxies, DBs) need no changes.
+
+---
+
+## 10. Next step: deploy FortiAIGate
+
+With Docker, Compose and GPU passthrough working, continue with
+**[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** to bring up the FortiAIGate
+stack (13 containers: nginx edge, web UI, API, LLM gateway, guardrail, Triton
+and vLLM on the GPU, PostgreSQL and Redis) using Fortinet's
+`deploy-docker-compose.sh` CLI.
