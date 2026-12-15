@@ -50,7 +50,7 @@ else
   log "Installing Docker Engine + Docker Compose plugin"
   $SUDO install -m 0755 -d /etc/apt/keyrings
   curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-    | $SUDO gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+    | $SUDO gpg --batch --yes --dearmor -o /etc/apt/keyrings/docker.gpg
   $SUDO chmod a+r /etc/apt/keyrings/docker.gpg
 
   echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
@@ -112,7 +112,7 @@ fi
 # ---------------------------------------------------------------------------
 log "Installing NVIDIA Container Toolkit"
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey \
-  | $SUDO gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
+  | $SUDO gpg --batch --yes --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
 curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list \
   | sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' \
   | $SUDO tee /etc/apt/sources.list.d/nvidia-container-toolkit.list >/dev/null

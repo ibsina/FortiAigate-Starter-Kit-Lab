@@ -24,13 +24,27 @@ the setup survives a restart.
 
 ## What's in this repo
 
-| Document | Covers |
-|---|---|
-| **README.md** (this file) | Docker Engine + Compose + NVIDIA driver + Container Toolkit on a fresh Ubuntu 22.04 host, with GPU passthrough into containers |
-| **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | Deploying **FortiAIGate 8.0.2-build0055** on that host with Fortinet's `deploy-docker-compose.sh` CLI — wizard answers, `APPLY`, verification, licence import, day-2 ops and troubleshooting |
-| [`scripts/install-docker-nvidia-gpu.sh`](scripts/install-docker-nvidia-gpu.sh) | One-shot installer for everything in this file |
+Three guides, for two kinds of host:
 
-Do this file first, then [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md).
+| Document | Host | Covers |
+|---|---|---|
+| **README.md** (this file) | **GPU** host | Docker Engine + Compose + NVIDIA driver + Container Toolkit on a fresh Ubuntu 22.04 host, with GPU passthrough into containers |
+| **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | **GPU** host | Deploying **FortiAIGate 8.0.2-build0055** with Fortinet's `deploy-docker-compose.sh` CLI — wizard answers, `APPLY`, verification, licence import, day-2 ops and troubleshooting |
+| **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | **application** host (no GPU) | Turning a plain Ubuntu EC2 instance into the AI app host: **Hermes Agent** (native, not Docker), **Docker + Compose**, **Open WebUI** (Docker), and the **mcp-finance-demo** MCP servers |
+
+Scripts:
+
+| Script | Runs |
+|---|---|
+| [`scripts/install-docker-nvidia-gpu.sh`](scripts/install-docker-nvidia-gpu.sh) | One-shot installer for the GPU host guide (Docker + Compose + NVIDIA driver + Container Toolkit) |
+| [`scripts/install-docker-hermes.sh`](scripts/install-docker-hermes.sh) | AI app host prep: Docker Engine + Compose + Hermes Agent (native) |
+| [`scripts/deploy-openwebui.sh`](scripts/deploy-openwebui.sh) | Open WebUI container on `:3000` |
+| [`scripts/deploy-mcp-finance-demo.sh`](scripts/deploy-mcp-finance-demo.sh) | Clone + run the mcp-finance-demo MCP stack on `:8000`/`:8001` |
+| [`scripts/setup-ai-app-instance.sh`](scripts/setup-ai-app-instance.sh) | All three AI app host stages, in order |
+
+**GPU host:** do this file first, then [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md).
+**Application host:** follow [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) (it does not
+need the GPU guide).
 
 ---
 
@@ -63,7 +77,7 @@ package) so Compose v2 is available as `docker compose`.
 # Docker GPG key
 sudo install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-  | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+  | sudo gpg --batch --yes --dearmor -o /etc/apt/keyrings/docker.gpg
 sudo chmod a+r /etc/apt/keyrings/docker.gpg
 
 # Docker APT repo
