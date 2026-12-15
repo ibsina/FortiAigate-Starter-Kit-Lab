@@ -25,9 +25,169 @@ exactly as the prep guide requires.
    VT instances* must be **≥ 8 vCPUs** (Service Quotas → Amazon EC2). Terraform
    cannot grant this — request it early, approval is slow. Without it,
    `g6e.2xlarge` launch fails.
-2. **AWS credentials** for a role that can create VPC/EC2/IAM-key resources in the
-   region (e.g. the `terraform-role-ec2` assumption used in this lab).
+2. **AWS credentials** for a role that can create the VPC/EC2 resources in the
+   region — see [IAM role and permissions for the Terraform runner](#iam-role-and-permissions-for-the-terraform-runner) below.
 3. Terraform ≥ 1.5.
+
+## IAM role and permissions for the Terraform runner
+
+Whatever host runs `terraform apply` (this lab runs Terraform from an EC2
+"runner" VM) needs an IAM role that can create **and destroy** exactly the
+resources in this template. Attach the role to the VM as an **instance profile**
+so Terraform picks the credentials up automatically — no static access keys on
+the box.
+
+Two documents are shipped in [`iam/`](iam/):
+
+- [`iam/terraform-runner-policy.json`](iam/terraform-runner-policy.json) — the permission policy.
+- [`iam/terraform-runner-trust-policy.json`](iam/terraform-runner-trust-policy.json) — the EC2 trust policy.
+
+The runner also needs **outbound internet** (Terraform downloads providers from
+`registry.terraform.io`, and the first-boot bootstrap clones the guide repo).
+
+### Permission policy
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Network",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateVpc", "ec2:DeleteVpc", "ec2:DescribeVpcs", "ec2:ModifyVpcAttribute",
+        "ec2:CreateSubnet", "ec2:DeleteSubnet", "ec2:DescribeSubnets", "ec2:ModifySubnetAttribute",
+        "ec2:CreateInternetGateway", "ec2:DeleteInternetGateway", "ec2:AttachInternetGateway",
+        "ec2:DetachInternetGateway", "ec2:DescribeInternetGateways",
+        "ec2:CreateRouteTable", "ec2:DeleteRouteTable", "ec2:DescribeRouteTables",
+        "ec2:CreateRoute", "ec2:DeleteRoute", "ec2:ReplaceRoute",
+        "ec2:AssociateRouteTable", "ec2:DisassociateRouteTable"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SecurityGroups",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateSecurityGroup", "ec2:DeleteSecurityGroup", "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSecurityGroupRules", "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress", "ec2:RevokeSecurityGroupIngress",
+        "ec2:RevokeSecurityGroupEgress"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "KeyPairs",
+      "Effect": "Allow",
+      "Action": ["ec2:ImportKeyPair", "ec2:DeleteKeyPair", "ec2:DescribeKeyPairs"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Instances",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:RunInstances", "ec2:TerminateInstances", "ec2:StartInstances", "ec2:StopInstances",
+        "ec2:DescribeInstances", "ec2:DescribeInstanceStatus", "ec2:DescribeInstanceAttribute",
+        "ec2:DescribeInstanceTypes"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Volumes",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateVolume", "ec2:DeleteVolume", "ec2:DescribeVolumes", "ec2:DescribeVolumeStatus",
+        "ec2:ModifyVolume", "ec2:AttachVolume", "ec2:DetachVolume"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadOnlyLookups",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeImages", "ec2:DescribeAvailabilityZones", "ec2:DescribeAccountAttributes",
+        "ec2:DescribeRegions", "ec2:DescribeNetworkInterfaces"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Tagging",
+      "Effect": "Allow",
+      "Action": ["ec2:CreateTags", "ec2:DeleteTags", "ec2:DescribeTags"],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+> The template does not create IAM resources, so no `iam:*` permissions are
+> required. If you switch to an S3 remote backend later, add the matching `s3:`
+> (and `dynamodb:` for locking) actions.
+
+### Trust policy
+
+Lets an EC2 instance assume the role (the runner VM):
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "ec2.amazonaws.com" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+```
+
+### Create the role and attach it to the runner VM
+
+Run from the `terraform/` directory (needs an admin/identity that can manage IAM):
+
+```bash
+RUNNER_ID="$(curl -s http://169.254.169.254/latest/meta-data/instance-id)"   # the runner VM
+ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
+
+# 1. permission policy
+aws iam create-policy \
+  --policy-name FortiAIgate-Lab-Terraform \
+  --policy-document file://iam/terraform-runner-policy.json
+
+# 2. role + trust policy, then attach the policy
+aws iam create-role --role-name FortiAIgate-Lab-Terraform-Role \
+  --assume-role-policy-document file://iam/terraform-runner-trust-policy.json
+aws iam attach-role-policy --role-name FortiAIgate-Lab-Terraform-Role \
+  --policy-arn "arn:aws:iam::${ACCOUNT_ID}:policy/FortiAIgate-Lab-Terraform"
+
+# 3. instance profile, and attach it to the runner VM
+aws iam create-instance-profile --instance-profile-name FortiAIgate-Lab-Terraform-Role
+aws iam add-role-to-instance-profile \
+  --instance-profile-name FortiAIgate-Lab-Terraform-Role \
+  --role-name FortiAIgate-Lab-Terraform-Role
+aws ec2 associate-iam-instance-profile --instance-id "$RUNNER_ID" \
+  --iam-instance-profile Name=FortiAIgate-Lab-Terraform-Role
+```
+
+Confirm the runner now sees the role (give the instance-profile metadata a few
+seconds to propagate before `terraform apply`):
+
+```bash
+aws sts get-caller-identity    # should show arn:aws:sts::<acct>:assumed-role/FortiAIgate-Lab-Terraform-Role/...
+```
+
+### Notes
+
+- Most EC2 create/list actions do not support resource-level permissions, so the
+  statements use `Resource: "*"`. Run this role only in a dedicated lab account,
+  and/or narrow it with a condition on each statement, e.g.
+  `"Condition": { "StringEquals": { "aws:RequestedRegion": "ap-northeast-2" } }`.
+- If your runner obtains credentials by **assuming a role** instead of using an
+  instance profile, attach `iam/terraform-runner-policy.json` to that role
+  directly — for example the `terraform-role-ec2` role assumed in this lab; no
+  instance profile is needed.
+- The policy is scoped to what this template creates. Adding resources (remote
+  state, extra services) means extending the policy.
 
 ## Usage
 

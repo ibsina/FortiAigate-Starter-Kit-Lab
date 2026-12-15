@@ -122,6 +122,9 @@ Fortiaigate-docker-setup/
     ├── instances.tf                   # AI-Application + FortiAIGate EC2, instance state
     ├── outputs.tf                     # IPs, SSH commands, WebUI URLs, stop command
     ├── terraform.tfvars.example       # copy to terraform.tfvars
+    ├── iam/
+    │   ├── terraform-runner-policy.json        # permissions for the Terraform runner
+    │   └── terraform-runner-trust-policy.json  # EC2 trust policy
     └── user_data/
         ├── gpu_host.sh.tftpl          # GPU host bootstrap (Docker + NVIDIA)
         └── app_host.sh.tftpl          # app host bootstrap (Hermes + Open WebUI + MCP)
