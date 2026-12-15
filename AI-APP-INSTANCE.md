@@ -434,6 +434,10 @@ hermes config get display.interface
 
 ## 10. Next steps
 
+- Continue with the **[AI Guardrail use-cases lab](FORTIAIGATE-GUARDRAIL-LAB.md)**
+  — this host is its mandatory prerequisite: the Open WebUI guarded route and the
+  mcp-finance-demo MCP servers provide the traffic for the **DLP**,
+  **natural-language policy** and **MCP tool inspection** labs.
 - Point Open WebUI / Hermes at the **FortiAIGate LLM gateway** and route MCP
   traffic through the gateway to demonstrate the guardrail blocking
   `run_sql` / `run_shell` — see [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md).

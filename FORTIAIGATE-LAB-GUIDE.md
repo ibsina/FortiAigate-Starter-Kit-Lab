@@ -222,7 +222,10 @@ Continue with the **LLM Protection (OWASP Top 10)** lab section and enjoy.
 | **2** | [README.md](README.md) | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
 | **3** | [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) | Deploy FortiAIGate 8.0.2 with Fortinet's `deploy-docker-compose.sh` CLI |
 | **4** | **FORTIAIGATE-LAB-GUIDE.md** (this file) | First-time configuration, then connect LLMs and AI applications (model provider, workspace, virtual keys, verification) |
-| — | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | Optional application host: Hermes Agent, Open WebUI and the mcp-finance-demo MCP servers |
+| **5** | [FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md) | AI Guardrail use cases: Data Loss Prevention (DLP), policy based on natural language, MCP tool inspection |
+| — | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | Optional application host (Hermes, Open WebUI, mcp-finance-demo) — also a **prerequisite for the guardrail lab** |
 
-The **Detectors, guardrails, and policies** are configured per lab in the
-**LLM Protection (OWASP Top 10)** section that follows this guide.
+The **Detectors, guardrails, and policies** are built in the
+**[AI Guardrail use-cases lab](FORTIAIGATE-GUARDRAIL-LAB.md)** that follows this
+guide (it requires [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) to be installed and
+configured first).

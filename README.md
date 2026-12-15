@@ -33,6 +33,7 @@ the Docker + NVIDIA prerequisites**, then **deploy FortiAIgate**:
 | **2** | **README.md** (this file) | **GPU** host | Docker Engine + Compose + NVIDIA driver + Container Toolkit on a fresh Ubuntu 22.04 host, with GPU passthrough into containers |
 | **3** | **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | **GPU** host | Deploying **FortiAIGate 8.0.2-build0055** with Fortinet's `deploy-docker-compose.sh` CLI — wizard answers, `APPLY`, verification, licence import, day-2 ops and troubleshooting |
 | **4** | **[FORTIAIGATE-LAB-GUIDE.md](FORTIAIGATE-LAB-GUIDE.md)** | FortiAIGate **WebUI** | **Hands-on lab guide (two parts):** *First-time configuration* (admin + organization setup, licence import) and *Connecting LLMs and AI applications* (model provider, workspace, virtual keys, verification) |
+| **5** | **[FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md)** | FortiAIGate **WebUI** + AI app host | **AI Guardrail use cases:** detectors/guardrails/policies for **Data Loss Prevention (DLP)**, **policy based on natural language**, and **MCP tool inspection** |
 | — | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | **application** host (no GPU) | Turning a plain Ubuntu EC2 instance into the AI app host: **Hermes Agent** (native, not Docker), **Docker + Compose**, **Open WebUI** (Docker), and the **mcp-finance-demo** MCP servers |
 
 Scripts:
@@ -50,9 +51,12 @@ Scripts:
 lab prep on the AWS console), then on the **GPU host:** this file →
 [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) →
 [FORTIAIGATE-LAB-GUIDE.md](FORTIAIGATE-LAB-GUIDE.md) (first-time configuration
-and connecting LLMs / AI applications).
+and connecting LLMs / AI applications) →
+[FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md) (AI Guardrail use
+cases: DLP, natural-language policy, MCP tool inspection).
 **Application host:** follow [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) (it does
-not need the GPU guide).
+not need the GPU guide) — it is also the **mandatory prerequisite** for the
+guardrail lab.
 
 ---
 
