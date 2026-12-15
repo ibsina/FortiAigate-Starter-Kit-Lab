@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# FortiAIGate GPU host bootstrap — DOCKER-NVIDIA-GPU.md (Docker + Compose + NVIDIA
+# driver + Container Toolkit). Runs once at first boot as root. Log: /var/log/lab-bootstrap.log
+set -euo pipefail
+LOG=/var/log/lab-bootstrap.log
+exec > >(tee -a "$LOG") 2>&1
+echo "== FortiAIGate GPU host bootstrap: $(date -Is) =="
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -y
+apt-get install -y ca-certificates curl git
+
+REPO_URL="${repo_url}"
+REPO_REF="${repo_ref}"
+DIR=/opt/lab-guides
+if [ -d "$DIR/.git" ]; then
+  git -C "$DIR" pull --ff-only
+else
+  git clone --depth 1 --branch "$REPO_REF" "$REPO_URL" "$DIR"
+fi
+
+# Docker Engine + Compose + NVIDIA driver + NVIDIA Container Toolkit
+bash "$DIR/scripts/install-docker-nvidia-gpu.sh" || echo "install-docker-nvidia-gpu.sh exited $?"
+
+%{ if download_faig_images ~}
+# Optional: download the FortiAIGate 8.0.2 image archives into ~/faig0055
+bash "$DIR/scripts/download-faig.sh" || echo "download-faig.sh exited $?"
+%{ endif ~}
+
+# The NVIDIA driver install may require a reboot before --gpus all works.
+if ! nvidia-smi >/dev/null 2>&1; then
+  echo "nvidia-smi not ready yet — a reboot may be required for the NVIDIA driver."
+fi
+
+echo "== FortiAIGate GPU host bootstrap finished: $(date -Is) =="

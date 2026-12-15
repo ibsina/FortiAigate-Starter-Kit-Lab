@@ -69,6 +69,16 @@ every prompt, response and tool call is inspected before it is delivered.
 
 Follow the documents in the numbered order below — each guide links to the next.
 
+### Infrastructure as code (Terraform)
+
+Step 1 (**PREPARATION.md**) and the host prerequisites from steps 2 and 5 can be
+provisioned automatically with the template in **[`terraform/`](terraform/)**:
+one `terraform apply` creates the VPC, public subnet, security group, SSH key
+pair and both EC2 instances (with first-boot bootstrap of the GPU and application
+hosts), and can stop them to save GPU cost. See
+[`terraform/README.md`](terraform/README.md). The manual console walk-through in
+[PREPARATION.md](PREPARATION.md) remains the reference.
+
 ---
 
 ## Documents
@@ -97,13 +107,24 @@ Fortiaigate-docker-setup/
 ├── AI-APP-INSTANCE.md            # 5  AI application host (Hermes, Open WebUI, MCP)
 ├── FORTIAIGATE-CONNECT-LLM.md    # 6  connect LLMs + AI applications
 ├── FORTIAIGATE-GUARDRAIL-LAB.md  # 7  AI Guardrail use cases
-└── scripts/
-    ├── download-faig.sh               # pull the FortiAIGate 8.0.2 images (GPU host)
-    ├── install-docker-nvidia-gpu.sh   # Docker + Compose + NVIDIA driver + toolkit
-    ├── install-docker-hermes.sh       # AI app host: Docker + Compose + Hermes (native)
-    ├── deploy-openwebui.sh            # Open WebUI container on :3000
-    ├── deploy-mcp-finance-demo.sh     # mcp-finance-demo MCP stack on :8000/:8001
-    └── setup-ai-app-instance.sh       # all three AI app host stages, in order
+├── scripts/
+│   ├── download-faig.sh               # pull the FortiAIGate 8.0.2 images (GPU host)
+│   ├── install-docker-nvidia-gpu.sh   # Docker + Compose + NVIDIA driver + toolkit
+│   ├── install-docker-hermes.sh       # AI app host: Docker + Compose + Hermes (native)
+│   ├── deploy-openwebui.sh            # Open WebUI container on :3000
+│   ├── deploy-mcp-finance-demo.sh     # mcp-finance-demo MCP stack on :8000/:8001
+│   └── setup-ai-app-instance.sh       # all three AI app host stages, in order
+└── terraform/                    # infrastructure-as-code for PREPARATION.md
+    ├── README.md                      # what it creates, prerequisites, usage
+    ├── versions.tf                    # provider versions
+    ├── variables.tf                   # region, admin_cidr, instance types, ...
+    ├── main.tf                        # VPC, public subnet, IGW, route table, SG, key pair
+    ├── instances.tf                   # AI-Application + FortiAIGate EC2, instance state
+    ├── outputs.tf                     # IPs, SSH commands, WebUI URLs, stop command
+    ├── terraform.tfvars.example       # copy to terraform.tfvars
+    └── user_data/
+        ├── gpu_host.sh.tftpl          # GPU host bootstrap (Docker + NVIDIA)
+        └── app_host.sh.tftpl          # app host bootstrap (Hermes + Open WebUI + MCP)
 ```
 
 ---

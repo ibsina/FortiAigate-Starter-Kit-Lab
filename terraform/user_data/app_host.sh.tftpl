@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# AI application host bootstrap — AI-APP-INSTANCE.md (Hermes Agent + Docker/Compose
+# + Open WebUI + mcp-finance-demo MCP servers). Runs once at first boot as root.
+# Log: /var/log/lab-bootstrap.log
+set -euo pipefail
+LOG=/var/log/lab-bootstrap.log
+exec > >(tee -a "$LOG") 2>&1
+echo "== AI application host bootstrap: $(date -Is) =="
+
+export DEBIAN_FRONTEND=noninteractive
+export RUN_USER=ubuntu                 # user to add to the docker group / install Hermes for
+export HERMES_NON_INTERACTIVE=1        # skip the interactive Hermes setup wizard
+
+apt-get update -y
+apt-get install -y ca-certificates curl git
+
+REPO_URL="${repo_url}"
+REPO_REF="${repo_ref}"
+DIR=/opt/lab-guides
+if [ -d "$DIR/.git" ]; then
+  git -C "$DIR" pull --ff-only
+else
+  git clone --depth 1 --branch "$REPO_REF" "$REPO_URL" "$DIR"
+fi
+
+# Docker + Compose + Hermes (native), then Open WebUI, then mcp-finance-demo
+bash "$DIR/scripts/setup-ai-app-instance.sh" || echo "setup-ai-app-instance.sh exited $?"
+
+echo "== AI application host bootstrap finished: $(date -Is) =="

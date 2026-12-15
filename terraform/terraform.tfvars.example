@@ -1,0 +1,27 @@
+# Copy to terraform.tfvars and adjust. All values below are the defaults.
+
+aws_region  = "ap-northeast-2"
+name_prefix = "FortiAIgate-Lab"
+
+# Your admin source CIDR — the ONLY network allowed to reach SSH and the lab ports.
+admin_cidr = "176.23.0.0/16"
+
+# SSH key: leave existing_key_pair empty to have Terraform generate
+# FortiAIgate-Lab-Key and write ./FortiAIgate-Lab-Key.pem, or set it to reuse
+# an existing EC2 key pair (no .pem is written).
+# existing_key_pair = "my-existing-key"
+
+# Instance types / volumes
+gpu_instance_type   = "g6e.2xlarge"
+app_instance_type   = "t3a.medium"
+gpu_root_volume_gb  = 200
+app_root_volume_gb  = 30
+
+# Day-before PREPARATION step: set to "stopped" to stop both instances after the
+# images are downloaded (saves GPU cost). Use "running" for the workshop itself.
+# instance_state = "stopped"
+
+# First-boot host bootstrap
+bootstrap_gpu_host   = true
+bootstrap_app_host   = true
+download_faig_images = false   # set true to also pull the FortiAIGate 8.0.2 images

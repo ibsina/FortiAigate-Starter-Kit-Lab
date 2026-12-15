@@ -1,0 +1,17 @@
+# Terraform state and local working files
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Local variable overrides (keep the committed example)
+*.tfvars
+!terraform.tfvars.example
+
+# Generated SSH private keys
+*.pem
+
+# CLI config
+.terraformrc
+terraform.rc
