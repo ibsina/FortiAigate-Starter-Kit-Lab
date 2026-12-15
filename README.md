@@ -38,6 +38,7 @@ Scripts:
 
 | Script | Runs |
 |---|---|
+| [`scripts/download-faig.sh`](scripts/download-faig.sh) | Downloads the FortiAIgate 8.0.2 image archives + SHA256SUMS into `~/faig0055` (run on the FortiAIgate GPU instance — see [PREPARATION.md](PREPARATION.md)) |
 | [`scripts/install-docker-nvidia-gpu.sh`](scripts/install-docker-nvidia-gpu.sh) | One-shot installer for the GPU host guide (Docker + Compose + NVIDIA driver + Container Toolkit) |
 | [`scripts/install-docker-hermes.sh`](scripts/install-docker-hermes.sh) | AI app host prep: Docker Engine + Compose + Hermes Agent (native) |
 | [`scripts/deploy-openwebui.sh`](scripts/deploy-openwebui.sh) | Open WebUI container on `:3000` |
