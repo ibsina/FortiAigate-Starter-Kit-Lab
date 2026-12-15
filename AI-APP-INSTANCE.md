@@ -238,8 +238,8 @@ account** (the first sign-up becomes the administrator).
 OpenAI-compatible provider — your own key/URL, a local Ollama/vLLM server, or an
 **AI gateway** such as FortiAIGate's `/ai` endpoint if you deployed one (see
 [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) to deploy it and
-[FORTIAIGATE-LAB-GUIDE.md](FORTIAIGATE-LAB-GUIDE.md) to create the virtual key
-and model the connection needs). Once a connection is healthy the
+[FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md) to create the virtual
+key and model the connection needs). Once a connection is healthy the
 model appears in the chat picker.
 
 **Backing Open WebUI with Hermes** (optional, same instance): run `hermes proxy`
@@ -434,8 +434,11 @@ hermes config get display.interface
 
 ## 10. Next steps
 
-- Continue with the **[AI Guardrail use-cases lab](FORTIAIGATE-GUARDRAIL-LAB.md)**
-  — this host is its mandatory prerequisite: the Open WebUI guarded route and the
+- Continue with **[FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md)** —
+  connect FortiAIGate to Ollama and point this Open WebUI instance at the LLM
+  gateway (the Guarded Route), then
+- follow the **[AI Guardrail use-cases lab](FORTIAIGATE-GUARDRAIL-LAB.md)** — this
+  host is its mandatory prerequisite: the Open WebUI guarded route and the
   mcp-finance-demo MCP servers provide the traffic for the **DLP**,
   **natural-language policy** and **MCP tool inspection** labs.
 - Point Open WebUI / Hermes at the **FortiAIGate LLM gateway** and route MCP

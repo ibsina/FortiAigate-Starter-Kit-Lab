@@ -378,10 +378,11 @@ tail -20 ~/faig0055/faig_deployment_assistant_data/audit.log   # actions + resul
 
 ---
 
-## 10. Next step: configure FortiAIGate and connect your LLMs
+## 10. Next step: configure FortiAIGate
 
-With the stack up, licensed and verified, continue with the
-**[Hands-On Lab Guide](FORTIAIGATE-LAB-GUIDE.md)** — **first-time
-configuration** (Super Admin + organization setup, licence) and **connecting
-LLMs and AI applications** (model provider, workspace, virtual keys,
-verification).
+With the stack deployed, continue with
+**[FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md)** — **first-time
+configuration** (Super Admin + organization setup, licence import). Then install
+the application host ([AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)) and follow
+**[FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md)** to connect LLMs and
+AI applications.

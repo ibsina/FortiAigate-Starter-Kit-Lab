@@ -32,9 +32,10 @@ the Docker + NVIDIA prerequisites**, then **deploy FortiAIgate**:
 | **1** | **[PREPARATION.md](PREPARATION.md)** | AWS console | **Day-before prep:** AWS account + GPU quota, VPC/public subnet, SSH key pair, security group, launch the **AI-Application** (`t3a.medium`) and **FortiAIgate** (`g6e.2xlarge`) EC2 instances, download the FortiAIgate 8.0.2 images, then **stop** both instances |
 | **2** | **README.md** (this file) | **GPU** host | Docker Engine + Compose + NVIDIA driver + Container Toolkit on a fresh Ubuntu 22.04 host, with GPU passthrough into containers |
 | **3** | **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | **GPU** host | Deploying **FortiAIGate 8.0.2-build0055** with Fortinet's `deploy-docker-compose.sh` CLI — wizard answers, `APPLY`, verification, licence import, day-2 ops and troubleshooting |
-| **4** | **[FORTIAIGATE-LAB-GUIDE.md](FORTIAIGATE-LAB-GUIDE.md)** | FortiAIGate **WebUI** | **Hands-on lab guide (two parts):** *First-time configuration* (admin + organization setup, licence import) and *Connecting LLMs and AI applications* (model provider, workspace, virtual keys, verification) |
-| **5** | **[FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md)** | FortiAIGate **WebUI** + AI app host | **AI Guardrail use cases:** detectors/guardrails/policies for **Data Loss Prevention (DLP)**, **policy based on natural language**, and **MCP tool inspection** |
-| — | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | **application** host (no GPU) | Turning a plain Ubuntu EC2 instance into the AI app host: **Hermes Agent** (native, not Docker), **Docker + Compose**, **Open WebUI** (Docker), and the **mcp-finance-demo** MCP servers |
+| **4** | **[FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md)** | FortiAIGate **WebUI** | **First-time configuration:** Super Admin + organization setup and licence import |
+| **5** | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | **application** host (no GPU) | The AI app host: **Hermes Agent** (native, not Docker), **Docker + Compose**, **Open WebUI** (Docker), and the **mcp-finance-demo** MCP servers |
+| **6** | **[FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md)** | FortiAIGate **WebUI** + AI app host | **Connecting LLMs and AI applications:** model provider, workspace, virtual keys, pointing Open WebUI at the gateway, verification |
+| **7** | **[FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md)** | FortiAIGate **WebUI** + AI app host | **AI Guardrail use cases:** detectors/guardrails/policies for **Data Loss Prevention (DLP)**, **policy based on natural language**, and **MCP tool inspection** |
 
 Scripts:
 
@@ -47,16 +48,16 @@ Scripts:
 | [`scripts/deploy-mcp-finance-demo.sh`](scripts/deploy-mcp-finance-demo.sh) | Clone + run the mcp-finance-demo MCP stack on `:8000`/`:8001` |
 | [`scripts/setup-ai-app-instance.sh`](scripts/setup-ai-app-instance.sh) | All three AI app host stages, in order |
 
-**Workshop sequence:** start with [PREPARATION.md](PREPARATION.md) (day-before
-lab prep on the AWS console), then on the **GPU host:** this file →
-[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) →
-[FORTIAIGATE-LAB-GUIDE.md](FORTIAIGATE-LAB-GUIDE.md) (first-time configuration
-and connecting LLMs / AI applications) →
-[FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md) (AI Guardrail use
-cases: DLP, natural-language policy, MCP tool inspection).
-**Application host:** follow [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) (it does
-not need the GPU guide) — it is also the **mandatory prerequisite** for the
-guardrail lab.
+**Workshop sequence:**
+[PREPARATION.md](PREPARATION.md) (day-before AWS prep) → on the **GPU host:**
+this file → [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) →
+[FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md) (Super Admin +
+organization setup, licence) → on the **application host:**
+[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) → then
+[FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md) (model provider,
+workspace, virtual keys, verification) →
+[FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md) (DLP,
+natural-language policy, MCP tool inspection).
 
 ---
 

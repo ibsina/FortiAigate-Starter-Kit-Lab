@@ -19,14 +19,16 @@ application host.
 > 1. [PREPARATION.md](PREPARATION.md) — day-before AWS prep + image download.
 > 2. [README.md](README.md) — Docker + NVIDIA GPU on the GPU host.
 > 3. [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) — deploy FortiAIGate 8.0.2.
-> 4. [FORTIAIGATE-LAB-GUIDE.md](FORTIAIGATE-LAB-GUIDE.md) — first-time
->    configuration + connect the Ollama model provider, the **Secure-AI**
->    workspace and the virtual keys.
+> 4. [FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md) — first-time
+>    configuration (Super Admin + organization setup, licence import).
 > 5. **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** — **mandatory for this lab.**
 >    The AI application host must be installed and configured (Open WebUI on
 >    `:3000` plus the **mcp-finance-demo** MCP servers on `:8000`/`:8001`) before
 >    you start. The guarded-route prompts and the MCP tool traffic in Labs 1–3
 >    come from that host.
+> 6. [FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md) — connect the Ollama
+>    model provider, the **Secure-AI** workspace and the virtual keys, and point
+>    Open WebUI at the gateway.
 
 > **Where you work.** The FortiAIGate administration steps are done in the
 > FortiAIGate WebUI (`https://fortiaigate<id>.fortiseahk.com/ui`) in the
@@ -311,7 +313,7 @@ Deleting the **policy** is what removes the protection from the workspace.
 
 | Symptom | Cause / fix |
 |---|---|
-| Guarded-route model is missing in Open WebUI | The FortiAIGate connection or the **openwebui-app** virtual key is wrong — recheck [FORTIAIGATE-LAB-GUIDE.md](FORTIAIGATE-LAB-GUIDE.md) §2.3.2 and [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) §4. |
+| Guarded-route model is missing in Open WebUI | The FortiAIGate connection or the **openwebui-app** virtual key is wrong — recheck [FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md) §3.2 and [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) §4. |
 | Nothing is blocked or redacted | The policy is not assigned to the workspace/model in use, or you are on the **direct** route (which bypasses FortiAIGate). Confirm model+workspace in the policy and use the guarded model. |
 | Response not scanned | Set **response scan mode** to **Post-stream**; in-stream mode can deliver before inspection completes. |
 | DLP did not redact | The data did not match an enabled rule, or the confidence threshold is too high. Review the **Rules** list and the `0.70` threshold on the detector. |
@@ -328,6 +330,7 @@ Deleting the **policy** is what removes the protection from the workspace.
 | **1** | [PREPARATION.md](PREPARATION.md) | Day-before AWS prep + image download |
 | **2** | [README.md](README.md) | Docker + NVIDIA GPU on the GPU host |
 | **3** | [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) | Deploy FortiAIGate 8.0.2 |
-| **4** | [FORTIAIGATE-LAB-GUIDE.md](FORTIAIGATE-LAB-GUIDE.md) | First-time configuration + connect LLMs/apps |
-| **5** | **FORTIAIGATE-GUARDRAIL-LAB.md** (this file) | AI Guardrail use cases: DLP, natural-language policy, MCP tool inspection |
-| — | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | **Prerequisite for this lab:** the AI application host (Hermes, Open WebUI, mcp-finance-demo MCP servers) |
+| **4** | [FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md) | First-time configuration: Super Admin + organization setup, licence import |
+| **5** | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | **Prerequisite for this lab:** the AI application host (Hermes, Open WebUI, mcp-finance-demo MCP servers) |
+| **6** | [FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md) | Connecting LLMs and AI applications: model provider, workspace, virtual keys, verification |
+| **7** | **FORTIAIGATE-GUARDRAIL-LAB.md** (this file) | AI Guardrail use cases: DLP, natural-language policy, MCP tool inspection |

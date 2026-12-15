@@ -1,75 +1,16 @@
-# FortiAIGate 8.0.2 Hands-On Lab Guide
+# Connecting LLMs and AI Applications
 
-Hands-on lab guide for configuring a freshly deployed **FortiAIGate 8.0.2** and
-connecting it to your LLM and AI applications. This is **step 4** of the workshop
-sequence: after the day-before **[PREPARATION.md](PREPARATION.md)**, the
-**[Docker + NVIDIA GPU guide](README.md)** and
-**[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)**, FortiAIGate is running but
-still needs to be configured and connected.
+**Step 6** of the workshop sequence. Now that FortiAIGate is deployed and
+configured for the first time
+([FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md)) and the AI
+application host is installed
+([AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)), create the basic configuration
+required to integrate FortiAIGate with our LLM server, **Ollama**, and to point
+the AI applications at the gateway.
 
-The guide has **two parts**:
-
-- **Part 1 — First-time configuration:** the initial administrator/organization
-  setup and the licence import.
-- **Part 2 — Connecting LLMs and AI applications:** the model provider, the
-  workspace, the virtual keys, and the end-to-end verification.
-
-> Everything in this guide is done in the **Organization** portal of the
-> FortiAIGate WebUI (`https://fortiaigate<id>.fortiseahk.com/ui`).
-
----
-
-## Part 1 — First-time configuration
-
-### 1.1 Initial setup
-
-On a fresh deployment, the login page redirects to the **Set up FortiAIGate**
-wizard, which creates the first Super Admin account and the organization. The
-wizard can only be run once.
-
-1. In the **Super administrator** step, enter:
-   - **Email:** `admin@fortinet.demo`
-   - **Display name:** `Admin` (optional)
-   - **Password** and **Confirm password:** `<password>`
-2. Click **Next**.
-3. In the **Organization** step, enter:
-   - **Organization name:** `Fortinet Demo`
-   - **External URL:** `https://fortiaigate<id>.fortiseahk.com` (do not add `/ui`
-     or any other path). This is the address used in invitation and SSO links; it
-     does not change how the labs reach FortiAIGate.
-4. Click **Finish setup**. FortiAIGate signs you in automatically and redirects
-   you to the **License** page, where you continue with the next step.
-
-From now on, sign in with `<Admin email>` / `<admin password>`.
-
-### 1.2 Licenses (please contact the instructor)
-
-The licence will be installed by the instructor.
-
-The step by step:
-
-1. On the **License** page, where you were redirected after the initial setup,
-   click **Upload Licenses**.
-2. In the **Upload GPU Licenses** dialog, click **Choose License Files** and
-   select the licence files (`.lic`) provided for your lab.
-3. Click **Upload Licenses**.
-4. Review the licence status and check that **Security Scanning** is enabled.
-   Without it, FortiAIGate forwards the traffic but does not inspect it.
-
-Once the licences are uploaded, the full menu becomes available.
-
-FortiAIGate has three portals, selected from the dropdown menu in the upper left
-corner: **Organization**, **Workspace**, and **Home**. All the next steps in this
-lab are done in the **Organization** portal.
-
----
-
-## Part 2 — Connecting LLMs and AI applications
-
-Now that FortiAIGate is installed, the next step is to create the basic
-configuration required to integrate FortiAIGate with our LLM server, **Ollama**.
-This server is used by the **OWASP server** (our AI Agent app) to exchange prompts
-and progress with the various **OWASP LLM Top 10** labs available on the server.
+This server is used by the **OWASP server** (our AI Agent app) to exchange
+prompts and progress with the various **OWASP LLM Top 10** labs available on the
+server.
 
 The Open WebUI AI agent uses two paths to send prompts to the Ollama LLM,
 **Direct Routing** and **Guarded Routing**, by which the prompts pass through
@@ -86,7 +27,13 @@ FortiAIGate 8.0.2 is configured in the following order:
 - **Detectors, guardrails, and policies:** the security inspection. We will
   configure them in each lab.
 
-### 2.1 Model provider
+> Everything here is done in the **Organization** portal of the FortiAIGate WebUI
+> (`https://fortiaigate<id>.fortiseahk.com/ui`), except the last step which is
+> done in **Open WebUI** on the application host.
+
+---
+
+## 1. Model provider
 
 Ollama is a self-hosted LLM server with an OpenAI-compatible API, so it is added
 as a **Custom (self-hosted)** provider.
@@ -127,7 +74,9 @@ the **Model ID** is the full Ollama model name:
 11. Select model one by one and click **Run Health Check** to check health. Do not
     run all at once.
 
-### 2.2 Workspace
+---
+
+## 2. Workspace
 
 1. Go to **Workspaces** and click **Create Workspace**.
 2. Configure the workspace:
@@ -141,9 +90,11 @@ the **Model ID** is the full Ollama model name:
 3. Click **Create workspace** and reopen it to verify the models, credential, and
    administrator.
 
-### 2.3 Virtual key
+---
 
-#### 2.3.1 OWASP vkey
+## 3. Virtual key
+
+### 3.1 OWASP vkey
 
 1. Go to **Virtual Keys** (under **LLM Gateway**) and click **Create Virtual
    Key**.
@@ -159,7 +110,7 @@ the **Model ID** is the full Ollama model name:
 4. Copy the displayed secret and store it, for example in a text file on the
    Client. The secret is shown only once; later views are masked.
 
-#### 2.3.2 Open WebUI vkey
+### 3.2 Open WebUI vkey
 
 1. Go to **Virtual Keys** (under **LLM Gateway**) and click **Create Virtual
    Key**.
@@ -178,9 +129,43 @@ the **Model ID** is the full Ollama model name:
 
 For now we don't enable any security feature.
 
-### 2.4 Verification
+---
 
-From the Client, send a test request with the virtual key and the public model
+## 4. Point the AI applications at FortiAIGate
+
+The AI application host is already installed
+([AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)). Now give it the FortiAIGate
+connection so its requests take the **Guarded Route**.
+
+### 4.1 Open WebUI (Guarded Route)
+
+1. On the application host, open **Open WebUI** (`http://<AI-APP-IP>:3000`).
+2. Go to **Admin Panel → Settings → Connections**.
+3. Add an OpenAI-compatible connection:
+   - **API base URL:** `https://fortiaigate<id>.fortiseahk.com/ai/openai/v1`
+   - **API key:** the **`openwebui-app`** virtual key secret from §3.2.
+   - Accept the self-signed certificate if prompted.
+4. Click the **refresh** icon next to the connection. A green **"Server
+   connection verified"** pop-up confirms it.
+5. The **Guarded Route** model (e.g. `faig-ollama-llama3.2-3b`) now appears in the
+   chat model picker, alongside the Direct Route models read straight from Ollama.
+
+> The Direct Route bypasses FortiAIGate; the Guarded Route passes through it. The
+> guardrail lab uses the Guarded Route model.
+
+### 4.2 Hermes / OWASP app (optional)
+
+Any other client — Hermes, or the OWASP/PromptMe app — uses the same values:
+
+- **FortiAIGate endpoint:** `https://fortiaigate<id>.fortiseahk.com/ai/openai`
+- **Virtual key:** the `owasp-app` secret (§3.1)
+- **Model:** the public model name
+
+---
+
+## 5. Verification
+
+From the client, send a test request with the virtual key and the public model
 name. Use a chat model such as `qwen3`. Replace `<virtual-key>` and
 `<public-model-name>` with your values:
 
@@ -210,7 +195,14 @@ The values that the OWASP server needs to use FortiAIGate are:
 This is all the basic configuration needed to start with the **OWASP Top 10 LLM
 labs**.
 
-Continue with the **LLM Protection (OWASP Top 10)** lab section and enjoy.
+---
+
+## Next step
+
+The **Detectors, guardrails, and policies** are built in the
+**[AI Guardrail use-cases lab](FORTIAIGATE-GUARDRAIL-LAB.md)** that follows this
+guide (it requires the application host
+[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) to be installed and configured first).
 
 ---
 
@@ -221,11 +213,7 @@ Continue with the **LLM Protection (OWASP Top 10)** lab section and enjoy.
 | **1** | [PREPARATION.md](PREPARATION.md) | Day-before prep: AWS account, VPC, EC2 instances, download the FortiAIGate images, then stop the instances |
 | **2** | [README.md](README.md) | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
 | **3** | [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) | Deploy FortiAIGate 8.0.2 with Fortinet's `deploy-docker-compose.sh` CLI |
-| **4** | **FORTIAIGATE-LAB-GUIDE.md** (this file) | First-time configuration, then connect LLMs and AI applications (model provider, workspace, virtual keys, verification) |
-| **5** | [FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md) | AI Guardrail use cases: Data Loss Prevention (DLP), policy based on natural language, MCP tool inspection |
-| — | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | Optional application host (Hermes, Open WebUI, mcp-finance-demo) — also a **prerequisite for the guardrail lab** |
-
-The **Detectors, guardrails, and policies** are built in the
-**[AI Guardrail use-cases lab](FORTIAIGATE-GUARDRAIL-LAB.md)** that follows this
-guide (it requires [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) to be installed and
-configured first).
+| **4** | [FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md) | First-time configuration: Super Admin + organization setup, licence import |
+| **5** | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | AI application host: Hermes, Open WebUI, mcp-finance-demo MCP servers |
+| **6** | **FORTIAIGATE-CONNECT-LLM.md** (this file) | Connecting LLMs and AI applications: model provider, workspace, virtual keys, verification |
+| **7** | [FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md) | AI Guardrail use cases: Data Loss Prevention (DLP), policy based on natural language, MCP tool inspection |
