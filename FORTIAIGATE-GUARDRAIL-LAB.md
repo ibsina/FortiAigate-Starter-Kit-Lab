@@ -17,7 +17,7 @@ application host.
 > workshop chain is already done:
 >
 > 1. [PREPARATION.md](PREPARATION.md) — day-before AWS prep + image download.
-> 2. [README.md](README.md) — Docker + NVIDIA GPU on the GPU host.
+> 2. [DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md) — Docker + NVIDIA GPU on the GPU host.
 > 3. [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) — deploy FortiAIGate 8.0.2.
 > 4. [FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md) — first-time
 >    configuration (Super Admin + organization setup, licence import).
@@ -328,7 +328,7 @@ Deleting the **policy** is what removes the protection from the workspace.
 | # | Document | Purpose |
 |---|---|---|
 | **1** | [PREPARATION.md](PREPARATION.md) | Day-before AWS prep + image download |
-| **2** | [README.md](README.md) | Docker + NVIDIA GPU on the GPU host |
+| **2** | [DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md) | Docker + NVIDIA GPU on the GPU host |
 | **3** | [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) | Deploy FortiAIGate 8.0.2 |
 | **4** | [FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md) | First-time configuration: Super Admin + organization setup, licence import |
 | **5** | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | **Prerequisite for this lab:** the AI application host (Hermes, Open WebUI, mcp-finance-demo MCP servers) |

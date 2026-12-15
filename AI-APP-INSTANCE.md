@@ -11,7 +11,7 @@ for a Secure-AI workshop. It installs four things:
 | **mcp-finance-demo** — safe + malicious MCP servers + MySQL | Docker Compose project | `8000`, `8001`, `3306` (loopback) |
 
 This is the **application-side** companion to the repo's other guides. The
-[Docker + NVIDIA GPU guide](README.md) and
+[Docker + NVIDIA GPU guide](DOCKER-NVIDIA-GPU.md) and
 [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) build a **GPU** host that runs
 **FortiAIGate** — the AI gateway / guardrail that inspects the model traffic and
 MCP tool calls this instance produces. This instance needs **no GPU**; a
@@ -42,7 +42,7 @@ the safe server and 4 (including `run_sql` / `run_shell`) on the malicious one.
 
 | Document | Covers |
 |---|---|
-| [README.md](README.md) | Docker + NVIDIA GPU on the host — do this first **only** if the instance is the GPU/FortiAIGate host |
+| [DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md) | Docker + NVIDIA GPU on the host — do this first **only** if the instance is the GPU/FortiAIGate host |
 | [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) | Deploying FortiAIGate on that GPU host |
 | **AI-APP-INSTANCE.md** (this file) | Hermes (native) + Docker/Compose + Open WebUI + the mcp-finance-demo MCP servers on a plain Ubuntu EC2 instance |
 | [`scripts/install-docker-hermes.sh`](scripts/install-docker-hermes.sh) | Docker Engine + Compose + Hermes Agent (host prep) |

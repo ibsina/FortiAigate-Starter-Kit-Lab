@@ -23,7 +23,7 @@ The preparation consists of three main activities:
 | # | Document | Purpose |
 |---|---|---|
 | **1** | **PREPARATION.md** (this file) | Day-before prep: AWS account, VPC, EC2 instances, download the FortiAIgate images, then stop the instances |
-| **2** | **[README.md](README.md)** | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
+| **2** | **[DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md)** | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
 | **3** | **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | Deploy FortiAIgate 8.0.2 with Fortinet's `deploy-docker-compose.sh` CLI |
 | **4** | **[FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md)** | First-time configuration: Super Admin + organization setup, licence import |
 | **5** | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | AI application host: Hermes, Open WebUI, mcp-finance-demo MCP servers |
@@ -426,7 +426,7 @@ df -h
 > configuration will be performed together during the hands-on session.
 >
 > **Next:** on the FortiAIgate GPU instance, continue with
-> **[README.md](README.md)** (Docker + NVIDIA GPU prerequisites) and then
+> **[DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md)** (Docker + NVIDIA GPU prerequisites) and then
 > **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** (the deployment itself).
 
 ---

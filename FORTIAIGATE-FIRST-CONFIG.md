@@ -80,7 +80,7 @@ application host and then the second configuration guide:
 | # | Document | Purpose |
 |---|---|---|
 | **1** | [PREPARATION.md](PREPARATION.md) | Day-before prep: AWS account, VPC, EC2 instances, download the FortiAIGate images, then stop the instances |
-| **2** | [README.md](README.md) | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
+| **2** | [DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md) | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
 | **3** | [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) | Deploy FortiAIGate 8.0.2 with Fortinet's `deploy-docker-compose.sh` CLI |
 | **4** | **FORTIAIGATE-FIRST-CONFIG.md** (this file) | First-time configuration: Super Admin + organization setup, licence import |
 | **5** | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | AI application host: Hermes, Open WebUI, mcp-finance-demo MCP servers |

@@ -138,7 +138,7 @@ log "Smoke test: docker run --gpus all"
 if $SUDO docker run --rm --gpus all nvidia/cuda:12.6.3-base-ubuntu22.04 nvidia-smi -L; then
   log "SUCCESS: GPU is available inside containers."
 else
-  warn "GPU passthrough failed — see README section 8 (Troubleshooting)."
+  warn "GPU passthrough failed — see DOCKER-NVIDIA-GPU.md section 8 (Troubleshooting)."
   exit 1
 fi
 

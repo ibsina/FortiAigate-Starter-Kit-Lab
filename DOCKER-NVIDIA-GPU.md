@@ -30,7 +30,7 @@ the Docker + NVIDIA prerequisites**, then **deploy FortiAIgate**:
 | Order | Document | Host | Covers |
 |---|---|---|---|
 | **1** | **[PREPARATION.md](PREPARATION.md)** | AWS console | **Day-before prep:** AWS account + GPU quota, VPC/public subnet, SSH key pair, security group, launch the **AI-Application** (`t3a.medium`) and **FortiAIgate** (`g6e.2xlarge`) EC2 instances, download the FortiAIgate 8.0.2 images, then **stop** both instances |
-| **2** | **README.md** (this file) | **GPU** host | Docker Engine + Compose + NVIDIA driver + Container Toolkit on a fresh Ubuntu 22.04 host, with GPU passthrough into containers |
+| **2** | **DOCKER-NVIDIA-GPU.md** (this file) | **GPU** host | Docker Engine + Compose + NVIDIA driver + Container Toolkit on a fresh Ubuntu 22.04 host, with GPU passthrough into containers |
 | **3** | **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | **GPU** host | Deploying **FortiAIGate 8.0.2-build0055** with Fortinet's `deploy-docker-compose.sh` CLI — wizard answers, `APPLY`, verification, licence import, day-2 ops and troubleshooting |
 | **4** | **[FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md)** | FortiAIGate **WebUI** | **First-time configuration:** Super Admin + organization setup and licence import |
 | **5** | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | **application** host (no GPU) | The AI app host: **Hermes Agent** (native, not Docker), **Docker + Compose**, **Open WebUI** (Docker), and the **mcp-finance-demo** MCP servers |

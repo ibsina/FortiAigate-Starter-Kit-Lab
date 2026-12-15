@@ -4,12 +4,12 @@ Guide to installing **FortiAIGate 8.0.2-build0055** on a single Ubuntu 22.04 hos
 using Fortinet's own `deploy-docker-compose.sh` CLI (the *FortiAIGate Docker
 Compose CLI*). This is **step 3** of the workshop sequence: first do the
 day-before **[PREPARATION.md](PREPARATION.md)** (AWS lab: VPC, EC2 instances,
-image download) and the **[Docker + NVIDIA GPU guide](README.md)** (host
+image download) and the **[Docker + NVIDIA GPU guide](DOCKER-NVIDIA-GPU.md)** (host
 prerequisites); then come here.
 
 Verified end-to-end on an AWS **g6e.2xlarge** (NVIDIA **L40S**, 46 GB) running
 Ubuntu 22.04.5 LTS with Docker 29.10.2, Compose v5.8.1 and NVIDIA driver
-620.73.04 — the exact host built by the [main guide](README.md).
+620.73.04 — the exact host built by the [main guide](DOCKER-NVIDIA-GPU.md).
 
 ---
 
@@ -64,7 +64,7 @@ Default layout after the wizard (all paths below are real, verified):
 
 ## 2. Prerequisites
 
-1. Finish the [Docker + NVIDIA GPU guide](README.md) — Docker Engine, the
+1. Finish the [Docker + NVIDIA GPU guide](DOCKER-NVIDIA-GPU.md) — Docker Engine, the
    Compose plugin, the NVIDIA driver and the Container Toolkit must all be in
    place. The CLI's preflight checks for exactly these.
 2. Place the Fortinet release bundle somewhere on the host. It contains the
@@ -111,7 +111,7 @@ Preflight result: 0 failure(s), 1 warning(s).
 ```
 
 A `FAIL` here means fix the host before continuing (see the
-[main guide's troubleshooting](README.md#8-troubleshooting)); a `WARN` is
+[main guide's troubleshooting](DOCKER-NVIDIA-GPU.md#8-troubleshooting)); a `WARN` is
 informational.
 
 ### 3.2 Wizard answers
