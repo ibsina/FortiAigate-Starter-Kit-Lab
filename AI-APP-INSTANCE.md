@@ -237,7 +237,9 @@ account** (the first sign-up becomes the administrator).
 **Connect a model.** In **Admin settings → Connections** add an
 OpenAI-compatible provider — your own key/URL, a local Ollama/vLLM server, or an
 **AI gateway** such as FortiAIGate's `/ai` endpoint if you deployed one (see
-[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)). Once a connection is healthy the
+[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) to deploy it and
+[FORTIAIGATE-LAB-GUIDE.md](FORTIAIGATE-LAB-GUIDE.md) to create the virtual key
+and model the connection needs). Once a connection is healthy the
 model appears in the chat picker.
 
 **Backing Open WebUI with Hermes** (optional, same instance): run `hermes proxy`

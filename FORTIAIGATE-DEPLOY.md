@@ -375,3 +375,13 @@ tail -20 ~/faig0055/faig_deployment_assistant_data/audit.log   # actions + resul
   editing `.env` is enough for a GPU re-pin — regeneration is only needed when
   other keys change.
 - Fortinet's authoritative reference is `USER-GUIDE.md` in the release bundle.
+
+---
+
+## 10. Next step: configure FortiAIGate and connect your LLMs
+
+With the stack up, licensed and verified, continue with the
+**[Hands-On Lab Guide](FORTIAIGATE-LAB-GUIDE.md)** — **first-time
+configuration** (Super Admin + organization setup, licence) and **connecting
+LLMs and AI applications** (model provider, workspace, virtual keys,
+verification).
