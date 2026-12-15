@@ -498,6 +498,3 @@ advance.
 
 Thank you for your cooperation, and I look forward to seeing you at the
 workshop.
-
-Best regards,
-Ibnu
