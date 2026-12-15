@@ -1,4 +1,4 @@
-# FortiAIGate 8.0.2 — Secure-AI Hands-On Workshop Guides
+# FortiAIgate Starter Kit Enablement Handon Lab Guide
 
 Participant-facing guide set for the **FortiAIGate 8.0.2 Technical Enablement and
 Hands-on Workshop**. The guides take you from a blank AWS account to a running
