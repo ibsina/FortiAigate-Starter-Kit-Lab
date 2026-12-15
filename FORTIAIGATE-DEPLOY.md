@@ -2,8 +2,10 @@
 
 Guide to installing **FortiAIGate 8.0.2-build0055** on a single Ubuntu 22.04 host
 using Fortinet's own `deploy-docker-compose.sh` CLI (the *FortiAIGate Docker
-Compose CLI*). It is the companion to the
-[Docker + NVIDIA GPU guide](README.md): do that first, then come here.
+Compose CLI*). This is **step 3** of the workshop sequence: first do the
+day-before **[PREPARATION.md](PREPARATION.md)** (AWS lab: VPC, EC2 instances,
+image download) and the **[Docker + NVIDIA GPU guide](README.md)** (host
+prerequisites); then come here.
 
 Verified end-to-end on an AWS **g6e.2xlarge** (NVIDIA **L40S**, 46 GB) running
 Ubuntu 22.04.5 LTS with Docker 29.10.2, Compose v5.8.1 and NVIDIA driver
