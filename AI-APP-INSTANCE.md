@@ -19,10 +19,10 @@ general-purpose instance is enough.
 
 Verified end-to-end on an AWS **t3.large** (2 vCPU, 8 GB) running Ubuntu
 **24.04.5 LTS**: Docker `29.10.2`, Docker Compose `v5.8.1`, Hermes Agent
-`v1.0.4` (native install), and all four containers healthy — `open-webui`
-(`:3000`), `finance-mcp-safe` (`:8000`), `finance-mcp-malicious` (`:8001`) and
-`finance-mysql`. The bundled MCP client discovered 10 tools on the safe server
-and 4 (including `run_sql` / `run_shell`) on the malicious one.
+`v1.0.4` (native install), all four containers up — `open-webui` (`:3000`) and
+`finance-mysql` reporting `healthy`, plus `finance-mcp-safe` (`:8000`) and
+`finance-mcp-malicious` (`:8001`). The bundled MCP client discovered 10 tools on
+the safe server and 4 (including `run_sql` / `run_shell`) on the malicious one.
 
 ```
    AI application instance (this guide)          AI gateway instance (other guides)
@@ -50,8 +50,9 @@ and 4 (including `run_sql` / `run_shell`) on the malicious one.
 | [`scripts/deploy-mcp-finance-demo.sh`](scripts/deploy-mcp-finance-demo.sh) | Clone + run the mcp-finance-demo stack |
 | [`scripts/setup-ai-app-instance.sh`](scripts/setup-ai-app-instance.sh) | Runs all of the above in order — the one-shot installer |
 
-This file assumes the EC2 instance **already exists** (prerequisite). It works
-on Ubuntu 22.04 and 24.04 (x86_64 or arm64).
+This file assumes the EC2 instance **already exists** (prerequisite). It targets
+Ubuntu 22.04 LTS and 24.04 LTS; the commands are identical on both, and the
+end-to-end run recorded above was on 24.04 x86_64.
 
 ---
 
