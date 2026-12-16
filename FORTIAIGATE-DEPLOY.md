@@ -70,10 +70,27 @@ Default layout after the wizard (all paths below are real, verified):
 2. Place the Fortinet release bundle somewhere on the host. It contains the
    `FAIG_*.tar` image archives, `deploy-docker-compose.sh` and `USER-GUIDE.md`.
    This guide uses `/home/ubuntu/faig0055`; use any **absolute** path.
-3. Outbound internet is needed: the CLI pulls `bitnamilegacy/postgresql`,
+3. **Untar the CLI archive in that folder.** The `FAIG_*.tar` *image* archives
+   are loaded by the wizard as-is — leave them alone. Only the CLI bundle has to
+   be unpacked: `FAIG_deploy-docker-compose-cli-V8.0.2-build0055-FORTINET.tar`
+   contains exactly two top-level files, `deploy-docker-compose.sh` and
+   `USER-GUIDE.md`.
+
+   ```bash
+   cd /home/ubuntu/faig0055
+   tar -xf FAIG_deploy-docker-compose-cli-V8.0.2-build0055-FORTINET.tar
+   chmod +x deploy-docker-compose.sh    # the archive does not carry the exec bit
+   ls -lh deploy-docker-compose.sh USER-GUIDE.md
+   ```
+
+   You should now have the 12 `FAIG_*.tar` archives, `SHA256SUMS`,
+   `deploy-docker-compose.sh` and `USER-GUIDE.md` side by side in
+   `/home/ubuntu/faig0055` (the layout in section 1). Running `tar -xf` again is
+   harmless — it just overwrites the two files.
+4. Outbound internet is needed: the CLI pulls `bitnamilegacy/postgresql`,
    `bitnamilegacy/redis` and `nginx:1.27-alpine` from Docker Hub, and
    `faig-license-manager` reaches `fds1.fortinet.com:443` for FortiCare.
-4. Ports **443** (HTTPS) and **8081** (HTTP redirect, loopback-only by default)
+5. Ports **443** (HTTPS) and **8081** (HTTP redirect, loopback-only by default)
    must be free.
 
 Recommended sizing: the wizard's own preflight wants **64 GB RAM** for Triton +
@@ -342,6 +359,7 @@ diagnostics*) wraps the same operations, plus backup and diagnostics.
 
 | Symptom | Cause / fix |
 |---|---|
+| `./deploy-docker-compose.sh: No such file or directory` / `Permission denied` | The CLI archive was never unpacked (or lost its exec bit). From `/home/ubuntu/faig0055`: `tar -xf FAIG_deploy-docker-compose-cli-V8.0.2-build0055-FORTINET.tar && chmod +x deploy-docker-compose.sh` — see section 2, step 3. |
 | `ERROR: image folder must be absolute` at the archive-folder prompt | You typed `~/faig0055`. The prompt does not expand `~`; give the full path (`/home/ubuntu/faig0055`). |
 | `ERROR: apply confirmation did not match` | You did not type exactly `APPLY` (a stray newline counts). Config is already saved — re-enter the CLI and pick menu `3` again. |
 | `WARN RAM: 61 GB; 64+ recommended` | Informational. The stack runs; Triton + vLLM just have less headroom. |
