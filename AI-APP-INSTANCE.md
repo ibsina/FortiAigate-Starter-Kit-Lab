@@ -206,18 +206,9 @@ blocked** by an MCP-aware control (FortiWeb MCP Security / FortiAIGate tool
 scanning). Upstream:
 <https://github.com/ibsina/mcp-finance-demo>.
 
-**Getting the code — the repository is private.** Anonymous
-`https://` clone fails with `could not read Username for 'https://github.com'`.
-Pick one:
+**Getting the code.** The repository is public — clone it over HTTPS:
 
 ```bash
-# A) SSH (key authorised on the repo; use agent forwarding if you are remote)
-git clone git@github.com:ibsina/mcp-finance-demo.git
-
-# B) Personal access token (repo read scope)
-git clone https://x-access-token:$GITHUB_TOKEN@github.com/ibsina/mcp-finance-demo.git
-
-# C) Make the repository public in GitHub settings, then the plain HTTPS URL works
 git clone https://github.com/ibsina/mcp-finance-demo.git
 ```
 
@@ -294,8 +285,7 @@ Script env vars:
 | `install-docker-hermes.sh` | `SKIP_DOCKER=1` | — | don't touch Docker |
 | `deploy-openwebui.sh` | `OPENWEBUI_PORT` | `3000` | host port for the UI |
 | `deploy-openwebui.sh` | `WEBUI_SECRET_KEY` | generated + saved | reuse a fixed key |
-| `deploy-mcp-finance-demo.sh` | `MCP_REPO` | GitHub HTTPS URL | clone source (use the SSH URL for the private repo) |
-| `deploy-mcp-finance-demo.sh` | `GITHUB_TOKEN` | — | PAT; injected into an HTTPS clone URL for the private repo |
+| `deploy-mcp-finance-demo.sh` | `MCP_REPO` | GitHub HTTPS URL | clone source |
 | `deploy-mcp-finance-demo.sh` | `MCP_DIR` | `$HOME/mcp-finance-demo` | clone target |
 | `deploy-mcp-finance-demo.sh` | `SMOKE=1` | — | also run the Python client smoke test |
 
@@ -335,7 +325,6 @@ client to prove tool listing.
 | `docker compose up` on mcp-finance-demo hangs building | First build compiles two Python images + seeds MySQL; give it a few minutes. Check `docker compose logs -f`. |
 | `docker compose` picks the wrong project | Run it from the repo directory (the Compose file sets `name: mcp-finance-demo`). |
 | MCP client errors connecting | Use the `/mcp` path (`http://localhost:8000/mcp`) and the Streamable-HTTP transport; install the client deps (`pip install -r client/requirements.txt`). A bare `curl` GET returns `406` — normal. |
-| `git clone` fails: `could not read Username for 'https://github.com'` | The mcp-finance-demo repo is **private** (section 4). Clone over SSH, set `GITHUB_TOKEN`, or make the repo public. |
 | `python3 -m venv` fails: `ensurepip is not available` | Minimal cloud image lacks it — `sudo apt-get install -y python3-venv`, then retry (the deploy script does this itself when `SMOKE=1`). |
 | `apt-get`/`curl`/`git` hang on the instance with no error | No outbound internet — see the prerequisite note in section 1 (public IP / EIP / NAT). |
 | Out of disk pulling images | Free space (`docker system prune -af`) or grow the gp3 volume; Open WebUI `:main` is ~1.6 GB, `:slim` is ~0.2 GB. |
