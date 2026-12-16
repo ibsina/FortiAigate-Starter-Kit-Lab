@@ -153,9 +153,9 @@ connection so its requests take the **Guarded Route**.
 > The Direct Route bypasses FortiAIGate; the Guarded Route passes through it. The
 > guardrail lab uses the Guarded Route model.
 
-### 4.2 Hermes / OWASP app (optional)
+### 4.2 OWASP app (optional)
 
-Any other client — Hermes, or the OWASP/PromptMe app — uses the same values:
+Any other client — for example the OWASP/PromptMe app — uses the same values:
 
 - **FortiAIGate endpoint:** `https://fortiaigate<id>.fortiseahk.com/ai/openai`
 - **Virtual key:** the `owasp-app` secret (§3.1)
@@ -214,6 +214,6 @@ guide (it requires the application host
 | **2** | [DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md) | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
 | **3** | [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) | Deploy FortiAIGate 8.0.2 with Fortinet's `deploy-docker-compose.sh` CLI |
 | **4** | [FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md) | First-time configuration: Super Admin + organization setup, licence import |
-| **5** | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | AI application host: Hermes, Open WebUI, mcp-finance-demo MCP servers |
+| **5** | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | AI application host: Open WebUI, mcp-finance-demo MCP servers |
 | **6** | **FORTIAIGATE-CONNECT-LLM.md** (this file) | Connecting LLMs and AI applications: model provider, workspace, virtual keys, verification |
 | **7** | [FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md) | AI Guardrail use cases: Data Loss Prevention (DLP), policy based on natural language, MCP tool inspection |

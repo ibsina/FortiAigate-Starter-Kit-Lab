@@ -26,7 +26,7 @@ The preparation consists of three main activities:
 | **2** | **[DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md)** | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
 | **3** | **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | Deploy FortiAIgate 8.0.2 with Fortinet's `deploy-docker-compose.sh` CLI |
 | **4** | **[FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md)** | First-time configuration: Super Admin + organization setup, licence import |
-| **5** | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | AI application host: Hermes, Open WebUI, mcp-finance-demo MCP servers |
+| **5** | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | AI application host: Open WebUI, mcp-finance-demo MCP servers |
 | **6** | **[FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md)** | Connecting LLMs and AI applications: model provider, workspace, virtual keys, verification |
 | **7** | **[FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md)** | AI Guardrail use cases: DLP, natural-language policy, MCP tool inspection |
 

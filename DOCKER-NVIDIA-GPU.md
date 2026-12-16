@@ -33,7 +33,7 @@ the Docker + NVIDIA prerequisites**, then **deploy FortiAIgate**:
 | **2** | **DOCKER-NVIDIA-GPU.md** (this file) | **GPU** host | Docker Engine + Compose + NVIDIA driver + Container Toolkit on a fresh Ubuntu 22.04 host, with GPU passthrough into containers |
 | **3** | **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | **GPU** host | Deploying **FortiAIGate 8.0.2-build0055** with Fortinet's `deploy-docker-compose.sh` CLI — wizard answers, `APPLY`, verification, licence import, day-2 ops and troubleshooting |
 | **4** | **[FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md)** | FortiAIGate **WebUI** | **First-time configuration:** Super Admin + organization setup and licence import |
-| **5** | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | **application** host (no GPU) | The AI app host: **Hermes Agent** (native, not Docker), **Docker + Compose**, **Open WebUI** (Docker), and the **mcp-finance-demo** MCP servers |
+| **5** | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | **application** host (no GPU) | The AI app host: **Docker + Compose**, **Open WebUI** (Docker), and the **mcp-finance-demo** MCP servers |
 | **6** | **[FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md)** | FortiAIGate **WebUI** + AI app host | **Connecting LLMs and AI applications:** model provider, workspace, virtual keys, pointing Open WebUI at the gateway, verification |
 | **7** | **[FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md)** | FortiAIGate **WebUI** + AI app host | **AI Guardrail use cases:** detectors/guardrails/policies for **Data Loss Prevention (DLP)**, **policy based on natural language**, and **MCP tool inspection** |
 
@@ -43,7 +43,7 @@ Scripts:
 |---|---|
 | [`scripts/download-faig.sh`](scripts/download-faig.sh) | Downloads the FortiAIgate 8.0.2 image archives + SHA256SUMS into `~/faig0055` (run on the FortiAIgate GPU instance — see [PREPARATION.md](PREPARATION.md)) |
 | [`scripts/install-docker-nvidia-gpu.sh`](scripts/install-docker-nvidia-gpu.sh) | One-shot installer for the GPU host guide (Docker + Compose + NVIDIA driver + Container Toolkit) |
-| [`scripts/install-docker-hermes.sh`](scripts/install-docker-hermes.sh) | AI app host prep: Docker Engine + Compose + Hermes Agent (native) |
+| [`scripts/install-docker-hermes.sh`](scripts/install-docker-hermes.sh) | AI app host prep: Docker Engine + Compose |
 | [`scripts/deploy-openwebui.sh`](scripts/deploy-openwebui.sh) | Open WebUI container on `:3000` |
 | [`scripts/deploy-mcp-finance-demo.sh`](scripts/deploy-mcp-finance-demo.sh) | Clone + run the mcp-finance-demo MCP stack on `:8000`/`:8001` |
 | [`scripts/setup-ai-app-instance.sh`](scripts/setup-ai-app-instance.sh) | All three AI app host stages, in order |

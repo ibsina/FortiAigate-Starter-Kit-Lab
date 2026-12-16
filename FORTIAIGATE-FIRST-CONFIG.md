@@ -67,7 +67,7 @@ With the organization created and the licence imported, continue with the
 application host and then the second configuration guide:
 
 1. **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** — install and configure the AI
-   application host (Hermes Agent, Docker, **Open WebUI**, and the
+   application host (Docker, **Open WebUI**, and the
    **mcp-finance-demo** MCP servers).
 2. **[FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md)** — connect
    FortiAIGate to Ollama and to the AI applications (model provider, workspace,
@@ -83,6 +83,6 @@ application host and then the second configuration guide:
 | **2** | [DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md) | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
 | **3** | [FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md) | Deploy FortiAIGate 8.0.2 with Fortinet's `deploy-docker-compose.sh` CLI |
 | **4** | **FORTIAIGATE-FIRST-CONFIG.md** (this file) | First-time configuration: Super Admin + organization setup, licence import |
-| **5** | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | AI application host: Hermes, Open WebUI, mcp-finance-demo MCP servers |
+| **5** | [AI-APP-INSTANCE.md](AI-APP-INSTANCE.md) | AI application host: Open WebUI, mcp-finance-demo MCP servers |
 | **6** | [FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md) | Connecting LLMs and AI applications: model provider, workspace, virtual keys, verification |
 | **7** | [FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md) | AI Guardrail use cases: Data Loss Prevention (DLP), policy based on natural language, MCP tool inspection |
