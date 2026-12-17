@@ -22,7 +22,7 @@ FortiAIGate 8.0.2 is configured in the following order:
   with its credential and the models that can be used.
 - **Workspace:** the team boundary that receives the models and credentials
   allocated by the organization.
-- **Virtual key:** the credential that the application (the OWASP server) uses to
+- **Virtual key:** the credential that the application (Open WebUI) uses to
   authenticate to FortiAIGate. The application never needs the Ollama credential.
 - **Detectors, guardrails, and policies:** the security inspection. We will
   configure them in each lab.
@@ -94,24 +94,6 @@ the **Model ID** is the full Ollama model name:
 
 ## 3. Virtual key
 
-### 3.1 OWASP vkey
-
-1. Go to **Virtual Keys** (under **LLM Gateway**) and click **Create Virtual
-   Key**.
-2. Configure the key:
-   - **Scope:** `Workspace`
-   - **Select Workspace:** `Secure-AI`
-   - **Key Type:** `Service`
-   - **Key name:** `owasp-app`
-   - **Model Access:** click **Grant model access** and select the Ollama models.
-   - **Bound credentials:** check that `faig-ollama/ollama-key` is bound.
-   - **Budget, RPM, TPM, policies, and expiry:** leave the defaults.
-3. Click **Create Virtual Key**.
-4. Copy the displayed secret and store it, for example in a text file on the
-   Client. The secret is shown only once; later views are masked.
-
-### 3.2 Open WebUI vkey
-
 1. Go to **Virtual Keys** (under **LLM Gateway**) and click **Create Virtual
    Key**.
 2. Configure the key:
@@ -119,8 +101,8 @@ the **Model ID** is the full Ollama model name:
    - **Select Workspace:** `Secure-AI`
    - **Key Type:** `Service`
    - **Key name:** `openwebui-app`
-   - **Model Access:** click **Grant model access** and select only the Ollama
-     `faig-ollama-llama3.2:3b` model.
+   - **Model Access:** click **Grant model access** and select **Ollama All
+     Models** (all models of the `Ollama` provider).
    - **Bound credentials:** check that `faig-ollama/ollama-key` is bound.
    - **Budget, RPM, TPM, policies, and expiry:** leave the defaults.
 3. Click **Create Virtual Key**.
@@ -143,22 +125,24 @@ connection so its requests take the **Guarded Route**.
 2. Go to **Admin Panel → Settings → Connections**.
 3. Add an OpenAI-compatible connection:
    - **API base URL:** `https://fortiaigate<id>.fortiseahk.com/ai/openai/v1`
-   - **API key:** the **`openwebui-app`** virtual key secret from §3.2.
+   - **API key:** the **`openwebui-app`** virtual key secret from §3.
    - Accept the self-signed certificate if prompted.
 4. Click the **refresh** icon next to the connection. A green **"Server
    connection verified"** pop-up confirms it.
-5. The **Guarded Route** model (e.g. `faig-ollama-llama3.2-3b`) now appears in the
+5. The **Guarded Route** model (e.g. `llama3.2`) now appears in the
    chat model picker, alongside the Direct Route models read straight from Ollama.
 
 > The Direct Route bypasses FortiAIGate; the Guarded Route passes through it. The
 > guardrail lab uses the Guarded Route model.
 
-### 4.2 OWASP app (optional)
+### 4.2 Other clients (optional)
 
-Any other client — for example the OWASP/PromptMe app — uses the same values:
+Any other client — for example the OWASP/PromptMe app — uses the same endpoint
+with its **own** virtual key, created the same way as in §3 (scoped to
+`Secure-AI`, granting the models that client needs):
 
 - **FortiAIGate endpoint:** `https://fortiaigate<id>.fortiseahk.com/ai/openai`
-- **Virtual key:** the `owasp-app` secret (§3.1)
+- **Virtual key:** that client's own virtual key secret
 - **Model:** the public model name
 
 ---
@@ -184,12 +168,13 @@ curl -k --request POST 'https://fortiaigate<id>.fortiseahk.com/ai/openai/v1/chat
 1. Confirm that you get a model response.
 2. Go to **Logs** (**Traffic Log** is displayed by default) and open the record of
    the request.
-3. Check the virtual key `owasp-app`, the workspace `Secure-AI`, and the model.
+3. Check the virtual key `openwebui-app`, the workspace `Secure-AI`, and the model.
 
-The values that the OWASP server needs to use FortiAIGate are:
+The values that any other client (for example the OWASP server) needs to use
+FortiAIGate are:
 
 - **FortiAIGate endpoint:** `https://fortiaigate<id>.fortiseahk.com/ai/openai`
-- **Virtual key:** the `owasp-app` secret
+- **Virtual key:** that client's own virtual key secret
 - **Model:** the public model name
 
 This is all the basic configuration needed to start with the **OWASP Top 10 LLM

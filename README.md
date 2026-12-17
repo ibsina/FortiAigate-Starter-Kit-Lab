@@ -31,19 +31,11 @@ By the end of the workshop you will have:
 
 ## Lab topology
 
-Two EC2 instances in one VPC (AWS **ap-northeast-2**, Seoul):
+Two EC2 instances in one AWS VPC (**ap-northeast-2**, Seoul). The user reaches the
+**AI application** host, and the application calls the model **through FortiAIGate**
+— so every prompt, response and MCP tool call is inspected before it is delivered.
 
-```
-   AI-Application host (t3a.medium, no GPU)          GPU host (g6e.2xlarge, NVIDIA L40S)
-   ┌──────────────────────────────────┐              ┌──────────────────────────────────┐
-   │  Open WebUI        (:3000)       │   LLM / MCP  │  FortiAIGate 8.0.2 (Docker)      │
-   │  mcp-finance-demo  (:8000/:8001) │ ───────────▶ │   LLM gateway · guardrails · DLP │
-   │                                  │              │   Triton · vLLM · Postgres · Redis│
-   └──────────────────────────────────┘              └──────────────────────────────────┘
-                                                              │  OpenAI-compatible
-                                                              ▼
-                                                     Ollama LLM server (:11434)
-```
+[![Lab architecture: the user connects to the AI application on EC2 instance-2 (AI Apps and an MCP server), which calls FortiAIGate on EC2 instance-1. FortiAIGate fronts the LLM providers — OpenAI, Gemini, Claude, AWS, Ollama and MCP.](assets/lab-topology.png)](assets/lab-topology.png)
 
 The applications reach the model **through FortiAIGate** (the Guarded Route), so
 every prompt, response and tool call is inspected before it is delivered.

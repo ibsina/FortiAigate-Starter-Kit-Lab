@@ -18,18 +18,6 @@ The preparation consists of three main activities:
 > the preparation and downloading the FortiAIgate installation images, to
 > minimise unnecessary AWS charges.
 
-**Where this guide sits in the sequence:**
-
-| # | Document | Purpose |
-|---|---|---|
-| **1** | **PREPARATION.md** (this file) | Day-before prep: AWS account, VPC, EC2 instances, download the FortiAIgate images, then stop the instances |
-| **2** | **[DOCKER-NVIDIA-GPU.md](DOCKER-NVIDIA-GPU.md)** | On the GPU host: install Docker Engine + Compose + the NVIDIA driver + Container Toolkit |
-| **3** | **[FORTIAIGATE-DEPLOY.md](FORTIAIGATE-DEPLOY.md)** | Deploy FortiAIgate 8.0.2 with Fortinet's `deploy-docker-compose.sh` CLI |
-| **4** | **[FORTIAIGATE-FIRST-CONFIG.md](FORTIAIGATE-FIRST-CONFIG.md)** | First-time configuration: Super Admin + organization setup, licence import |
-| **5** | **[AI-APP-INSTANCE.md](AI-APP-INSTANCE.md)** | AI application host: Open WebUI, mcp-finance-demo MCP servers |
-| **6** | **[FORTIAIGATE-CONNECT-LLM.md](FORTIAIGATE-CONNECT-LLM.md)** | Connecting LLMs and AI applications: model provider, workspace, virtual keys, verification |
-| **7** | **[FORTIAIGATE-GUARDRAIL-LAB.md](FORTIAIGATE-GUARDRAIL-LAB.md)** | AI Guardrail use cases: DLP, natural-language policy, MCP tool inspection |
-
 ---
 
 ## Contents
@@ -42,6 +30,39 @@ The preparation consists of three main activities:
 ---
 
 # 1. Prepare the AWS Environment
+
+> **AWS ACCOUNT REQUIREMENTS — READ THIS FIRST.**
+>
+> This lab requires a **Paid-plan AWS account with billing history** that can use
+> the **Asia Pacific (Seoul) `ap-northeast-2`** Region. A brand-new AWS
+> **Free plan** account (the default "new AWS experience" sign-up) **cannot run
+> this lab**, for the reasons below.
+>
+> | Requirement | Why it matters |
+> |---|---|
+> | **Paid account plan** — or an account created with the classic / advanced sign-up | A Free-plan account is pinned to a **single AWS Region chosen by AWS** from your contact address (currently `us-east-2`, `eu-north-1` or `ap-southeast-2`). **Seoul is not available**, the console Region selector is removed, and a guardrail blocks resource creation in other Regions. Enabling Seoul requires upgrading to the **Paid plan** and then activating advanced features. |
+> | **Advanced AWS features activated** — mandatory | Access to additional Regions, opt-in Regions, multi-Region capability and the console **Region selector** is only granted once advanced features are activated. AWS requires the account to be **upgraded to the Paid plan first**, and activation **cannot be reversed**. See **[Activate advanced AWS features](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html)**. |
+> | **G/VT On-Demand quota of at least 8 vCPUs** | `g6e.2xlarge` needs 8 vCPUs. The **Running On-Demand G and VT instances** quota (`L-DB2E81BA`) **defaults to 0**, so the launch fails with `VcpuLimitExceeded` until it is raised. Request it **days in advance** — approval is not instant, and a new account with no billing history may be refused. |
+> | **Budget awareness** | `g6e.2xlarge` is **not** Free-Tier eligible. On-Demand list price in Seoul is roughly **USD 2.76 per hour** (about **USD 66 per day**). Free-Tier credits (USD 100–200, valid 6 months) cover only about **72 hours** of GPU time, and a Free plan **closes the account** when the credits run out. The `t3a.medium` application host is not Free-Tier eligible either. |
+>
+> Free-Tier **credits** are not themselves region-restricted — they apply in all
+> Regions except China and AWS GovCloud. It is the new Free-plan **account model**
+> that blocks Seoul.
+>
+> **Confirm these four things before the workshop:**
+>
+> 1. Your account plan is **Paid** (AWS Settings → Billing → Upgrade plan).
+> 2. **Advanced AWS features are activated.** Open [AWS Settings](https://settings.aws.com),
+>    choose **Projects → Actions → Explore advanced features**, and complete the
+>    activation. This is what restores the **Region selector** and access to
+>    additional Regions. Activation **cannot be reversed** — read
+>    [Activate advanced AWS features](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html)
+>    before you confirm.
+> 3. The **Region selector** is visible in the console header and can be set to
+>    **Asia Pacific (Seoul)**. If the selector is missing, the account is still on
+>    the new Free plan — upgrade it and activate advanced features as in step 2.
+> 4. **Service Quotas → Amazon EC2 → Running On-Demand G and VT instances** shows
+>    an applied value of **8 vCPUs or more**.
 
 ## Step 1 – Prepare an AWS Account
 
@@ -478,9 +499,9 @@ AWS Stop and Start EC2 Instance Guide:
 
 Please ensure that all the following activities have been completed:
 
-- [ ] AWS account is active.
-- [ ] AWS Seoul region is selected.
-- [ ] Sufficient GPU service quota is available.
+- [ ] AWS account is active and on the **Paid plan** (not the new Free plan).
+- [ ] The console **Region selector** is available and **Asia Pacific (Seoul)** is selected.
+- [ ] **Running On-Demand G and VT instances** quota is **8 vCPUs or more** (requested in advance if it was 0).
 - [ ] VPC and public subnet are created.
 - [ ] Internet gateway and public route table are configured.
 - [ ] SSH key pair is created and securely stored.
