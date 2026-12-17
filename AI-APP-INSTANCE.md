@@ -23,7 +23,9 @@ up — `open-webui` (`:3000`) and
 `finance-mcp-malicious` (`:8001`). The bundled MCP client discovered 10 tools on
 the safe server and 4 (including `run_sql` / `run_shell`) on the malicious one.
 
+<div class="fa-topo-fig" markdown>
 [![Lab topology: the user reaches the AI application on EC2 instance-2 (AI Apps and an MCP server), which calls FortiAIGate on EC2 instance-1, which fronts the LLM provider](assets/ai-app-topology.png)](assets/ai-app-topology.png)
+</div>
 
 > Run everything as a user with `sudo` (e.g. `ubuntu`). Commands are copy-paste
 > ready for a clean install and re-running them is safe (idempotent).
